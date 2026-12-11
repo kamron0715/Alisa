@@ -123,3 +123,41 @@ class _LightScreenState extends State<LightScreen> {
     );
   }
 }
+Future<String?> handleLight(String raw) async {
+  final t = raw.toLowerCase().replaceAll(RegExp("[’ʻ`‘]"), "'");
+  final L = LightController.I;
+  try {
+    if (t.contains("o'chir") || t.contains('ochir')) {
+      await L.off();
+      return "Chiroq o'chirildi";
+    }
+    const colors = {
+      'qizil': [255, 0, 0],
+      'yashil': [0, 255, 0],
+      "ko'k": [0, 0, 255],
+      'sariq': [255, 200, 0],
+      'pushti': [255, 60, 150],
+      'binafsha': [150, 0, 255],
+      'oq': [255, 255, 255],
+    };
+    for (final e in colors.entries) {
+      if (t.contains(e.key)) {
+        final c = e.value;
+        await L.color(c[0], c[1], c[2]);
+        return 'Chiroq ${e.key} bo\'ldi';
+      }
+    }
+    final n = RegExp(r'\d+').firstMatch(t);
+    if (n != null && t.contains('yorqin')) {
+      await L.brightness(int.parse(n.group(0)!));
+      return 'Yorqinlik ${n.group(0)} foiz';
+    }
+    if (t.contains('yoq') || t.contains("yoq'")) {
+      await L.on();
+      return 'Chiroq yoqildi';
+    }
+  } catch (e) {
+    return 'Chiroqda xatolik: $e';
+  }
+  return null;
+}
