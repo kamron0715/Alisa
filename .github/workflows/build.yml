@@ -48,7 +48,7 @@ jobs:
           open(p, 'w').write(s)
           EOF
           flutter build apk --release
-
+          python3 -c "import re,glob; [open(g,'w').write(re.sub(r'compileSdk(Version)?\s*=?\s*\S+','compileSdk = 37',open(g).read())) for g in glob.glob('android/app/build.gradle*')]"
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
