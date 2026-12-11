@@ -10,7 +10,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LightController {
@@ -63,11 +62,6 @@ class _LightScreenState extends State<LightScreen> {
   bool scanning = false;
 
   Future<void> scan() async {
-    final st = await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
-    if (st.values.any((s) => !s.isGranted)) {
-      setState(() => msg = "\"Yaqindagi qurilmalar\" ruxsatini bering");
-      return;
-    }
     setState(() {
       scanning = true;
       msg = "Qidirilmoqda...";
