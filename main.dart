@@ -57,6 +57,12 @@ class _AssistantState extends State<Assistant> {
 
   Future<void> ask(String text) async {
     if (text.trim().isEmpty) return;
+    final local = await handleLight(text);
+if (local != null) {
+  setState(() => status = local);
+  await tts.speak(local);
+  return;
+}
     history.add({'role': 'user', 'content': text});
     setState(() => status = "O'ylayapman...");
     try {
