@@ -21,7 +21,7 @@ class LightController {
 
   Future<void> connect(String id) async {
     _dev = BluetoothDevice.fromId(id);
-    await _dev!.connect(timeout: const Duration(seconds: 10));
+    await _dev!.connect(license: License.free, timeout: const Duration(seconds: 10));
     _char = null;
     for (final s in await _dev!.discoverServices()) {
       for (final c in s.characteristics) {
