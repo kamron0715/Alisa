@@ -5,15 +5,11 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:http/http.dart' as http;
 import 'package:speech_to_text/speech_to_text.dart';
 import 'light.dart';
+import 'tv.dart';
 
 const serverUrl = 'https://SIZNING-SERVERINGIZ.uz/chat'; // server.js manzili
 
 void main() => runApp(const MaterialApp(home: Assistant()));
-
-// Televizor keyingi qadamda shu yerga ulanadi.
-Future<String?> handleTv(String t) async {
-  return 'Televizor hali ulanmagan';
-}
 
 class Assistant extends StatefulWidget {
   const Assistant({super.key});
@@ -117,7 +113,7 @@ class _AssistantState extends State<Assistant> {
 
   Future<String> route(String cmd) async {
     final t = cmd.toLowerCase();
-    if (t.contains('televizor') || t.contains('televiz') || RegExp(r'\btv\b').hasMatch(t)) {
+    if (looksLikeTv(t)) {
       final r = await handleTv(t);
       if (r != null) return r;
     }
@@ -148,6 +144,11 @@ class _AssistantState extends State<Assistant> {
       appBar: AppBar(
         title: const Text('Yordamchi'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.tv),
+            onPressed: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const TvScreen())),
+          ),
           IconButton(
             icon: const Icon(Icons.lightbulb),
             onPressed: () => Navigator.push(context,
