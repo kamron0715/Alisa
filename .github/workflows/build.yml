@@ -27,9 +27,10 @@ jobs:
         run: |
           flutter create --org uz.alisa --project-name alisa --platforms android app
           cd app
-          flutter pub add speech_to_text flutter_tts http flutter_blue_plus shared_preferences
+          flutter pub add speech_to_text flutter_tts http flutter_blue_plus shared_preferences androidtv_direct
           cp ../main.dart lib/main.dart
           cp ../light.dart lib/light.dart
+          cp ../tv.dart lib/tv.dart
           python3 - <<'EOF'
           p = 'android/app/src/main/AndroidManifest.xml'
           s = open(p).read()
